@@ -1,7 +1,12 @@
 {
   "source": "Thai Government Lottery (first prize last 3 digits) via mini.myanthai.com",
-  "updated_at": "2026-12-02 11:46",
+  "updated_at": "2026-12-17 23:47",
   "draws": [
+    {
+      "date": "2026-12-17",
+      "first_prize": "605203",
+      "threed": "203"
+    },
     {
       "date": "2026-12-01",
       "first_prize": "272375",
