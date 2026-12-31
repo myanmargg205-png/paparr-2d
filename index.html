@@ -1304,20 +1304,20 @@ function d3FmtDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   return d + " " + MONTHS_EN[m - 1] + " " + y;
 }
+const D3_DRAW_OVERRIDES = { "2026-12-16": "2026-12-17", "2027-01-01": "2027-01-02" };
 function d3NextDrawIso(fromIso, onOrAfter) {
-  // Next 1st/16th after fromIso (or on/after it when onOrAfter is true)
-  const [y, m, d] = fromIso.split("-").map(Number);
+  const [y, m] = fromIso.split("-").map(Number);
   const cands = [];
-  for (let k = 0; k < 3; k++) {
+  for (let k = -1; k < 3; k++) {
     const dt = new Date(Date.UTC(y, m - 1 + k, 1));
     const yy = dt.getUTCFullYear(), mm = dt.getUTCMonth();
     for (const day of [1, 16]) {
-      const c = new Date(Date.UTC(yy, mm, day));
-      cands.push(c.toISOString().slice(0, 10));
+      const c = new Date(Date.UTC(yy, mm, day)).toISOString().slice(0, 10);
+      cands.push(D3_DRAW_OVERRIDES[c] || c);
     }
   }
-  cands.sort();
-  return cands.find(c => onOrAfter ? c >= fromIso : c > fromIso);
+  const uniq = [...new Set(cands)].sort();
+  return uniq.find(c => onOrAfter ? c >= fromIso : c > fromIso);
 }
 function render3D(draws) {
   if (!draws.length) {
