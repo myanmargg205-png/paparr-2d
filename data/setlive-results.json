@@ -34,10 +34,10 @@
         "date": "30/12/2026",
         "is_close_day": 1,
         "is_holiday": 1,
-        "holiday_name": "New Year's Eve",
+        "holiday_name": "New Year's Day",
         "last_date": "2026-12-30",
-        "current_date_timestamp": "2026-12-31T15:12:59+06:30",
-        "server_hhmm": "15:12",
+        "current_date_timestamp": "2027-01-01T14:58:02+06:30",
+        "server_hhmm": "14:58",
         "last_date_timestamp": "2026-12-30T16:30:34+06:30",
         "next_date_timestamp": "2027-01-04"
     },
